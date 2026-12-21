@@ -121,5 +121,27 @@ showOrders();
 <p>Channel Promotion</p>
 <h2>₹149</h2>
 </div>
-</div></body>
+</div><h2>📦 My Orders History</h2>
+<div id="orderHistory">
+No orders available.
+</div>
+
+<script>
+let savedOrders = JSON.parse(
+localStorage.getItem("smmOrders") || "[]"
+);
+
+document.getElementById("orderHistory").innerHTML =
+savedOrders.length
+? savedOrders.map((order, index) => `
+<div class="card">
+<h3>Order #${index + 1}</h3>
+<p>Platform: ${order.platform}</p>
+<p>Service: ${order.service}</p>
+<p>Name: ${order.name}</p>
+<p>Status: Pending</p>
+</div>
+`).join("")
+: "No orders available.";
+</script></body>
 </html>
