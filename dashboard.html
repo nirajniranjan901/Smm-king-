@@ -163,5 +163,44 @@ style="width:220px;background:white;padding:10px;border-radius:10px"
 </a>
 
 <p><small>Payment is subject to bank confirmation.</small></p>
-</div></body>
+</div><h2>👛 My Wallet</h2>
+
+<div class="card">
+<h3>Wallet Balance</h3>
+<h1 id="walletBalance">₹0</h1>
+
+<input type="number" id="addAmount" placeholder="Enter amount">
+<button onclick="addWallet()">Add Demo Balance</button>
+
+<p><small>Demo balance only. यह असली पैसा नहीं है।</small></p>
+</div>
+
+<h2>💳 Payment History</h2>
+<div id="paymentHistory">No payment history.</div>
+
+<script>
+let balance = Number(localStorage.getItem("walletBalance") || 0);
+let history = JSON.parse(localStorage.getItem("paymentHistory") || "[]");
+
+function showWallet(){
+document.getElementById("walletBalance").innerText = "₹" + balance;
+document.getElementById("paymentHistory").innerHTML =
+history.length ? history.map(x => "<div class='card'>₹" + x.amount + " - " + x.type + "</div>").join("") : "No payment history.";
+}
+
+function addWallet(){
+let amount = Number(document.getElementById("addAmount").value);
+if(amount <= 0 || !Number.isFinite(amount)){
+alert("Enter a valid amount");
+return;
+}
+balance += amount;
+history.unshift({amount:amount,type:"Demo Balance Added"});
+localStorage.setItem("walletBalance",balance);
+localStorage.setItem("paymentHistory",JSON.stringify(history));
+document.getElementById("addAmount").value = "";
+showWallet();
+}
+showWallet();
+</script></body>
 </html>
