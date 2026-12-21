@@ -210,5 +210,26 @@ showWallet();
 </div>
 
 <h2>💳 Payment History</h2>
-<p>No payment history.</p></body>
+<p>No payment history.</p><h2>👑 Admin Panel</h2>
+<div class="card">
+<h3>All Campaign Requests</h3>
+<div id="adminOrders">Loading...</div>
+</div>
+
+<script>
+function showAdminOrders(){
+let orders=JSON.parse(localStorage.getItem("smmOrders")||"[]");
+document.getElementById("adminOrders").innerHTML=
+orders.length ? orders.map((o,i)=>`
+<div class="card">
+<h3>Order #${i+1}</h3>
+<p>Name: ${o.name}</p>
+<p>Email: ${o.email}</p>
+<p>Platform: ${o.platform}</p>
+<p>Service: ${o.service}</p>
+<p>Details: ${o.details}</p>
+</div>`).join("") : "No orders found.";
+}
+showAdminOrders();
+</script></body>
 </html>
