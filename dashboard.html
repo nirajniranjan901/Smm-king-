@@ -1,12 +1,99 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMM KING | Dashboard</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMM KING Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090d19;color:#f5f7ff;font-family:Arial,sans-serif}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #ffffff18;background:#0d1323;position:sticky;top:0}.brand{font-size:21px;font-weight:800}.brand b{color:#a58eff}.pill{color:#bdaeff;background:#241d3d;border:1px solid #59468a;border-radius:20px;padding:7px 11px;font-size:12px}.wrap{max-width:1050px;margin:auto;padding:28px 18px}.welcome h1{font-size:29px;margin:8px 0}.muted{color:#a6b0c6;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card{background:#121a2d;border:1px solid #ffffff18;border-radius:15px;padding:18px}.label{font-size:12px;color:#a6b0c6}.value{font-size:26px;font-weight:800;margin-top:9px}.accent{color:#b59cff}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.section-title{font-size:18px;margin:0 0 15px}.service{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff12}.service:last-child{border:0}.service small{display:block;color:#9da8bf;margin-top:5px}.btn{border:0;border-radius:9px;background:linear-gradient(110deg,#7658f5,#a06bff);color:white;font-weight:bold;padding:11px 14px}.outline{background:#202a40;border:1px solid #394765}.activity{padding:12px 0;border-bottom:1px solid #ffffff12;color:#c7d0e3;font-size:14px}.activity:last-child{border:0}.note{font-size:12px;color:#cbbdff;background:#28213e;border:1px solid #59468a;padding:13px;border-radius:10px;margin-top:18px}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.links a{color:#bdaeff;text-decoration:none;font-size:13px}footer{text-align:center;color:#76829a;font-size:12px;padding:30px 15px}@media(max-width:700px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.top{padding:15px}.wrap{padding:22px 14px}}
-</style></head><body>
-<header class="top"><div class="brand">♛ SMM <b>KING</b></div><span class="pill">DEMO DASHBOARD</span></header>
-<main class="wrap"><section class="welcome"><div class="pill">USER WORKSPACE</div><h1>Welcome to your dashboard</h1><p class="muted">Manage your campaign planning, review demo activity and explore available marketing tools.</p></section>
-<section class="grid"><div class="card"><div class="label">Wallet balance</div><div class="value accent">₹0.00</div><div class="label">Demo balance only</div></div><div class="card"><div class="label">Total campaigns</div><div class="value">0</div><div class="label">No campaigns created</div></div><div class="card"><div class="label">Pending orders</div><div class="value">0</div><div class="label">Demo overview</div></div></section>
-<section class="layout"><div class="card"><h2 class="section-title">Marketing services</h2><div class="service"><div><b>Campaign planning</b><small>Plan goals, audience and content calendar</small></div><button class="btn" onclick="demo()">Explore</button></div><div class="service"><div><b>Content promotion</b><small>Organize compliant promotion for your content</small></div><button class="btn" onclick="demo()">Explore</button></div><div class="service"><div><b>Analytics & reports</b><small>Review campaign performance</small></div><button class="btn" onclick="demo()">Explore</button></div><div class="note">These are sample services. No paid orders or social-media engagement services are connected.</div></div>
-<div class="card"><h2 class="section-title">Quick actions</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="demo()">＋ Create campaign</button><button class="btn outline" style="width:100%;margin-bottom:10px" onclick="demo()">View campaign history</button><button class="btn outline" style="width:100%" onclick="demo()">Contact support</button><h2 class="section-title" style="margin-top:25px">Recent activity</h2><div class="activity">No activity yet.</div></div></section>
-<div class="links"><a href="index.html">← Homepage</a><a href="auth.html">Login / Register</a></div></main><footer>© 2026 SMM KING · Frontend demonstration</footer>
-<script>function demo(){alert('Demo interface only. This action is not connected to a backend yet. Do not enter payment details or expect orders to be processed.')}</script></body></html>
+body{margin:0;font-family:Arial;background:#101827;color:white;padding:20px}
+h1{color:#38bdf8;text-align:center}
+h2{color:#38bdf8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px}
+.card{background:#1e293b;padding:20px;border-radius:12px;text-align:center}
+form{background:#1e293b;padding:20px;border-radius:12px;margin-top:20px}
+input,select,textarea,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border-radius:7px;border:0}
+button{background:#0284c7;color:white;font-weight:bold}
+small{color:#cbd5e1}
+</style>
+</head>
+<body>
+
+<h1>👑 SMM KING</h1>
+<p style="text-align:center">Welcome to Your Marketing Dashboard</p>
+
+<h2>Our Platforms</h2>
+<div class="cards">
+<div class="card">📸<h3>Instagram</h3><small>Content & Ads Promotion</small></div>
+<div class="card">📘<h3>Facebook</h3><small>Page & Ads Promotion</small></div>
+<div class="card">▶️<h3>YouTube</h3><small>Video & Channel Promotion</small></div>
+<div class="card">✈️<h3>Telegram</h3><small>Channel & Community Promotion</small></div>
+</div>
+
+<h2>Campaign Order Form</h2>
+<form id="orderForm">
+<label>Select Platform</label>
+<select id="platform" required>
+<option value="">Choose Platform</option>
+<option>Instagram</option>
+<option>Facebook</option>
+<option>YouTube</option>
+<option>Telegram</option>
+</select>
+
+<label>Select Service</label>
+<select id="service" required>
+<option value="">Choose Service</option>
+<option>Content Promotion</option>
+<option>Social Media Ads Campaign</option>
+<option>Page / Channel Management</option>
+<option>Content Strategy</option>
+<option>Analytics & Reports</option>
+</select>
+
+<label>Your Name</label>
+<input id="name" placeholder="Enter your name" required>
+
+<label>Contact Email</label>
+<input id="email" type="email" placeholder="Enter email" required>
+
+<label>Campaign Details</label>
+<textarea id="details" placeholder="Describe your campaign" required></textarea>
+
+<button type="submit">Submit Campaign Request</button>
+</form>
+
+<h2>My Campaign Requests</h2>
+<div id="orders">No requests yet.</div>
+
+<p><small>Demo version: Requests are saved only in this browser. Real online orders and payments are not connected yet.</small></p>
+
+<script>
+const form=document.getElementById("orderForm");
+const orders=document.getElementById("orders");
+
+function showOrders(){
+let data=JSON.parse(localStorage.getItem("smmOrders")||"[]");
+orders.innerHTML=data.length?data.map((o,i)=>
+`<div class="card"><b>Request ${i+1}</b><p>${o.platform} - ${o.service}</p><p>${o.name}</p><small>${o.details}</small></div>`
+).join(""):"No requests yet.";
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+let data=JSON.parse(localStorage.getItem("smmOrders")||"[]");
+data.push({
+platform:platform.value,
+service:service.value,
+name:name.value,
+email:email.value,
+details:details.value
+});
+localStorage.setItem("smmOrders",JSON.stringify(data));
+alert("Campaign request saved on this device!");
+form.reset();
+showOrders();
+});
+showOrders();
+</script>
+</body>
+</html>
