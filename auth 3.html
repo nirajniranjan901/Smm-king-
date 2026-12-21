@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMM KING | Login</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#f5f5ff;background:radial-gradient(circle at 78% 15%,#34205f 0,transparent 34%),#090b17;padding:34px 18px}
+    .brand{max-width:640px;margin:24px auto 54px;font-size:28px;font-weight:800}.brand span{color:#a78bfa}
+    .panel{max-width:640px;margin:auto;background:#151a2e;border:1px solid #30374f;border-radius:28px;padding:32px 28px;box-shadow:0 18px 60px #0005}
+    .eyebrow{color:#b49aff;font-weight:800;letter-spacing:3px;font-size:14px}.muted{color:#aeb5ca}.tabs{display:flex;background:#090f20;padding:6px;border-radius:16px;margin:28px 0}
+    .tabs button{width:50%;border:0;border-radius:12px;padding:16px;background:transparent;color:#b9bfd1;font-weight:700;font-size:16px}
+    .tabs button.active,.continue{background:linear-gradient(110deg,#704df0,#a45cf4);color:white}
+    h1{font-size:clamp(34px,7vw,52px);margin:26px 0 12px}label{display:block;margin:22px 0 10px}
+    input{width:100%;padding:20px;border-radius:14px;border:1px solid #414a66;background:#090f20;color:white;font-size:17px}
+    .continue{width:100%;border:0;border-radius:14px;padding:20px;font-size:19px;font-weight:800;margin-top:28px}
+    .note{margin-top:28px;padding:18px;border-radius:16px;background:#2a2042;color:#d0c4f7;line-height:1.6}
+    a{color:#bca7ff}.back{display:block;margin:28px auto 0;max-width:640px;color:#aeb5ca;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="brand">♛ SMM <span>KING</span></div>
+  <main class="panel">
+    <div class="eyebrow">WELCOME TO SMM KING</div>
+    <h1 id="heading">Welcome back</h1>
+    <p class="muted" id="subtitle">Sign in interface preview</p>
+    <div class="tabs">
+      <button type="button" class="active" id="loginTab" onclick="setMode('login')">Login</button>
+      <button type="button" id="registerTab" onclick="setMode('register')">Register</button>
+    </div>
+    <form id="demoForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="off" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+      <button class="continue" type="submit">Continue to Dashboard</button>
+    </form>
+    <div class="note">Demo only: this page does not create accounts, verify passwords, or store credentials. Do not enter a real password. A secure authentication service is required before real users can log in or register.</div>
+  </main>
+  <a class="back" href="./index.html">← Back to homepage</a>
+  <script>
+    let mode = 'login';
+    function setMode(next) {
+      mode = next;
+      document.getElementById('loginTab').classList.toggle('active', mode === 'login');
+      document.getElementById('registerTab').classList.toggle('active', mode === 'register');
+      document.getElementById('heading').textContent = mode === 'login' ? 'Welcome back' : 'Create demo account';
+      document.getElementById('subtitle').textContent = mode === 'login' ? 'Sign in interface preview' : 'Registration interface preview';
+    }
+    document.getElementById('demoForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      window.location.href = './dashboard.html';
+    });
+  </script>
+</body>
+</html>
